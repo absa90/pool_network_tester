@@ -548,8 +548,12 @@ class Tester:
                     "ip_changes": list(self.ip_changes),
                     "tls_info": dict(self.tls_info), "tls_hs": list(self.tls_hs)}
         self.result = build_result(snap, self.cfg)
-        with open(RESULTS_FILE, "a", encoding="utf-8") as f:
-            f.write(json.dumps(self.result, ensure_ascii=False) + "\n")
+        try:
+            os.makedirs(os.path.dirname(RESULTS_FILE), exist_ok=True)
+            with open(RESULTS_FILE, "a", encoding="utf-8") as f:
+                f.write(json.dumps(self.result, ensure_ascii=False) + "\n")
+        except OSError as ex:
+            self.log(f"WARN: failed to save result file: {ex}")
         self.log(f"finished: score {self.result['score']} ({self.result['verdict']})")
         self.status = "done"
 
@@ -761,8 +765,8 @@ stratum+ssl://HOST:PORT  (آدرس SSL را از صفحه‌ی راهنمای ه
 <div class="card"><h2>تاریخچه</h2><table id="hist"></table></div>
 
 <div class="footer">
- این ابزار با کمک Claude (مدل Claude Haiku 5.5) از Anthropic طراحی شده است.<br>
- claude.ai · anthropic.com
+ این ابزار با کمک Claude (مدل Claude Haiku 5.5) از Anthropic طراحی شده است · بازبینی، رفع خطا و انتشار با همکاری Gemini.<br>
+ نتایج محلی در <code>pool_network_results.jsonl</code> ذخیره می‌شوند؛ پیش از انتشار عمومی بررسی حریم خصوصی کنید.
 </div>
 
 <script>
