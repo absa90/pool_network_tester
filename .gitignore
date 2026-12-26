@@ -1,0 +1,21 @@
+# نتایج تست‌ها: شامل IP، نام ورکر و اپراتور (حساس)
+pool_network_results.jsonl
+*.jsonl
+
+# پایتون
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# رمز و کلید
+.env
+*.pem
+*.key
+secrets*
+
+# سیستم‌عامل و ویرایشگر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
