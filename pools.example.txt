@@ -1,0 +1,9 @@
+# pools.example.txt
+# فرمت: برچسب | آدرس | [ورکر] | [رمز]
+# خطوطی که با # شروع می‌شوند نادیده گرفته می‌شوند.
+# اگر ورکر یا رمز را ننویسید، مقدار پیش‌فرض --user و --password استفاده می‌شود.
+# این فایل را با ورکر و رمز واقعی در گیت‌هاب منتشر نکنید (در .gitignore بگذارید).
+
+ViaBTC-TCP | btc.viabtc.top:3333 | YOUR_WORKER | x
+PoolBTC-FR-TCP | eu.poolbtc.io:3334 | YOUR_WORKER | x
+# ViaBTC-SSL | stratum+ssl://HOST:PORT | YOUR_WORKER | x
